@@ -36,7 +36,7 @@ button,.btn{font:600 15px Cinzel,Georgia,serif;cursor:pointer;touch-action:manip
 <div class="plate"><svg id="seal" viewBox="0 0 200 200"></svg><b class="r">R&amp;P</b><b class="r">D&amp;V</b><p>The Prajapati Family<br>invites you</p></div></div>
 
 <style>
-.sc{position:fixed;inset:0;overflow:hidden;background:var(--wall);visibility:hidden;touch-action:none}.sc.on{visibility:visible}
+.sc{position:fixed;inset:0;overflow:hidden;background:var(--wall);visibility:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.sc.on{visibility:visible}
 .sc::after{content:"";position:absolute;inset:0;background:radial-gradient(#0000 45%,#0007)}.sc .win{z-index:1}.sc::before{content:"";position:absolute;inset:0;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23ffd980' stroke-width='1.6'%3E%3Cpath d='M36 6l9 21 21 9-21 9-9 21-9-21L6 36l21-9zM0 0l12 12M72 0L60 12M0 72l12-12M72 72L60 60'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/svg%3E")}
 .win{position:absolute;left:50%;top:calc(50% + 12px);translate:-50% -50%;height:min(100% - 62px,97vw*1.75);aspect-ratio:400/700;container-type:size}
 .win>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -49,7 +49,7 @@ button,.btn{font:600 15px Cinzel,Georgia,serif;cursor:pointer;touch-action:manip
 .tx .day{font:600 max(12.5px,3.8cqw)/1 Cinzel,serif;border:solid #b98b3a;border-width:1px 0;padding:1.7cqw 2cqw 1.5cqw}
 .g .tx{inset:auto 9% 4%;height:20%}
 .tx>*{opacity:0;translate:0 22px}
-.on .tx>*{opacity:1;translate:0 0;transition:opacity .9s,translate .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.45s + var(--i)*.38s)}
+.on .tx>*{opacity:1;translate:0 0;transition:opacity .9s,translate .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(.35s + var(--i)*.2s)}
 .art{transform-origin:200px 690px}
 .on .art{animation:rise 1.5s cubic-bezier(.2,.7,.2,1) both}
 @keyframes rise{from{transform:translateY(60px) scale(.94);opacity:0}}
@@ -153,17 +153,17 @@ wed:floor('#2a040d')+`<path d="M56 440h288v208H56z" fill="#5a0a20"/>${mand(200,5
 // ---------- scenes: every line of the invitation ----------
 const ev=(d,w,h,t,p)=>`<p class="day">${w}, ${d} January 2027</p><h2 class="${h.length>16?`sm`:``}">${h}</h2><p class="when r">${t}</p><p>${p}</p>`;
 const S=[
-{a:'ganesh',s:6,wall:'#130a2c',in:'#140a30',ink:'#ffe6a3',c:'g foil',t:`<h2 lang="sa">श्री गणेशाय नमः</h2><p>Shree Ganeshaya Namah</p>`},
-{a:'family',s:8,wall:'#4a0818',in:'#f8edd6',ink:'#4a1420',t:`<p>With the blessings of Lord Ganesha and the love and blessings of our elders,</p><h2 class="sm" style="font-size:9.7cqw;white-space:nowrap">The Prajapati Family</h2><p>cordially invites you to celebrate the wedding of our beloved daughters</p>`},
-{a:'names',s:7.5,wall:'#1f0309',in:'#4a0818',ink:'#f3e3bd',k:'foil',t:`<p>The wedding celebration of</p><h2>Ruchita &amp;&nbsp;Piyush</h2><h2>Dipti &amp;&nbsp;Vishal</h2><p class="when r">29 · 01 · 2027</p>`},
-{a:'rp',s:7,wall:'#5a0a20',in:'#f8edd6',ink:'#4a1420',t:`<h2 class="big">Ruchita &amp;&nbsp;Piyush</h2><p>Two souls embarking on a beautiful journey together. Bound by love, guided by destiny.</p>`},
-{a:'vd',s:7,wall:'#8c2c54',in:'#fbece6',ink:'#4a1428',t:`<h2 class="big">Vishal &amp;&nbsp;Dipti</h2><p>A beautiful connection rooted in love and respect, ready to start a beautiful forever.</p>`},
-{a:'sis',s:6.5,wall:'#4a0818',in:'#f8edd6',ink:'#4a1420',t:`<p>Celebrating</p><h2>Two Sisters</h2><h2 class="sm">Two Love Stories</h2><h2 class="sm">One Grand Celebration</h2>`},
-{a:'sthap',s:6.5,m:'Beginning the celebrations with the blessings of Lord Ganesha.',wall:'#6b2a0c',in:'#f9ecd2',ink:'#4a1420',e:['27','Wednesday','Ganesh Sthapna','8:00 AM']},
-{a:'dandiya',s:6.5,l:1,m:'An evening filled with music, dance, laughter, and celebration.',wall:'#0c0622',in:'#1c1145',ink:'#f0dfb4',k:'foil',e:['27','Wednesday','Dandiya Raas','7:00 PM']},
-{a:'mamera',s:6.5,m:'A beautiful family tradition filled with love, blessings, and togetherness.',wall:'#5a0a2c',in:'#f8e6dc',ink:'#4a1420',e:['28','Thursday','Mamera','9:00 AM']},
-{a:'haldi',s:6.5,l:1,m:'Celebrating love, laughter, and the golden glow before the big day.',wall:'#8a5a10',in:'#fbedc0',ink:'#4a2608',e:['28','Thursday','Haldi Ceremony','4:00 PM']},
-{a:'wed',s:8,l:1,m:'The day when two beautiful love stories become one grand celebration.',wall:'#3a0714',in:'#f8edd6',ink:'#4a1420',e:['29','Friday','The Wedding Ceremony','9:00 AM – 4:00 PM']}];
+{a:'ganesh',wall:'#130a2c',in:'#140a30',ink:'#ffe6a3',c:'g foil',t:`<h2 lang="sa">श्री गणेशाय नमः</h2><p>Shree Ganeshaya Namah</p>`},
+{a:'family',wall:'#4a0818',in:'#f8edd6',ink:'#4a1420',t:`<p>With the blessings of Lord Ganesha and the love and blessings of our elders,</p><h2 class="sm" style="font-size:9.7cqw;white-space:nowrap">The Prajapati Family</h2><p>cordially invites you to celebrate the wedding of our beloved daughters</p>`},
+{a:'names',wall:'#1f0309',in:'#4a0818',ink:'#f3e3bd',k:'foil',t:`<p>The wedding celebration of</p><h2>Ruchita &amp;&nbsp;Piyush</h2><h2>Dipti &amp;&nbsp;Vishal</h2><p class="when r">29 · 01 · 2027</p>`},
+{a:'rp',wall:'#5a0a20',in:'#f8edd6',ink:'#4a1420',t:`<h2 class="big">Ruchita &amp;&nbsp;Piyush</h2><p>Two souls embarking on a beautiful journey together. Bound by love, guided by destiny.</p>`},
+{a:'vd',wall:'#8c2c54',in:'#fbece6',ink:'#4a1428',t:`<h2 class="big">Vishal &amp;&nbsp;Dipti</h2><p>A beautiful connection rooted in love and respect, ready to start a beautiful forever.</p>`},
+{a:'sis',wall:'#4a0818',in:'#f8edd6',ink:'#4a1420',t:`<p>Celebrating</p><h2>Two Sisters</h2><h2 class="sm">Two Love Stories</h2><h2 class="sm">One Grand Celebration</h2>`},
+{a:'sthap',m:'Beginning the celebrations with the blessings of Lord Ganesha.',wall:'#6b2a0c',in:'#f9ecd2',ink:'#4a1420',e:['27','Wednesday','Ganesh Sthapna','8:00 AM']},
+{a:'dandiya',l:1,m:'An evening filled with music, dance, laughter, and celebration.',wall:'#0c0622',in:'#1c1145',ink:'#f0dfb4',k:'foil',e:['27','Wednesday','Dandiya Raas','7:00 PM']},
+{a:'mamera',m:'A beautiful family tradition filled with love, blessings, and togetherness.',wall:'#5a0a2c',in:'#f8e6dc',ink:'#4a1420',e:['28','Thursday','Mamera','9:00 AM']},
+{a:'haldi',l:1,m:'Celebrating love, laughter, and the golden glow before the big day.',wall:'#8a5a10',in:'#fbedc0',ink:'#4a2608',e:['28','Thursday','Haldi Ceremony','4:00 PM']},
+{a:'wed',l:1,m:'The day when two beautiful love stories become one grand celebration.',wall:'#3a0714',in:'#f8edd6',ink:'#4a1420',e:['29','Friday','The Wedding Ceremony','9:00 AM – 4:00 PM']}];
 const a2=a=>a==='vd'?'#b0275c':a==='haldi'?'#8a5208':'#7a1029';
 const A='M14 694V200Q14 160 50 150Q56 110 100 100Q112 64 160 62Q184 44 200 14Q216 44 240 62Q288 64 300 100Q344 110 350 150Q386 160 386 200V694z';
 $('stage').innerHTML=`<svg width="0" height="0" style="position:absolute"><clipPath id="ar"><path d="${A}"/></clipPath><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#140a30" stop-opacity="0"/><stop offset=".5" stop-color="#140a30" stop-opacity=".88"/><stop offset="1" stop-color="#140a30"/></linearGradient><linearGradient id="gd" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="46" y2="34" spreadMethod="reflect"><stop stop-color="#a87527"/><stop offset=".45" stop-color="#e2bd68"/><stop offset=".8" stop-color="#fbeab5"/><stop offset="1" stop-color="#d3a44a"/></linearGradient><linearGradient id="fr" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="170" y2="150" spreadMethod="reflect"><stop stop-color="#9a6a22"/><stop offset=".4" stop-color="#dcb55e"/><stop offset=".7" stop-color="#fff1c4"/><stop offset="1" stop-color="#b98532"/></linearGradient><linearGradient id="mt"><stop stop-color="#7a5218"/><stop offset=".28" stop-color="#e9c877"/><stop offset=".4" stop-color="#fff3cc"/><stop offset=".58" stop-color="#cf9f48"/><stop offset="1" stop-color="#6d4512"/></linearGradient><linearGradient id="sh"><stop stop-opacity=".36"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset=".48" stop-color="#fff" stop-opacity=".16"/><stop offset=".72" stop-opacity=".1"/><stop offset="1" stop-opacity=".42"/></linearGradient><radialGradient id="gl"><stop stop-color="#ffdf8a" stop-opacity=".75"/><stop offset="1" stop-color="#ffc65a" stop-opacity="0"/></radialGradient><radialGradient id="pp" cx=".5" cy=".42" r=".7"><stop stop-color="#fff" stop-opacity=".5"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a3208" stop-opacity=".22"/></radialGradient><pattern id="bt" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M6.500 3Q8 5 6.500 6.500Q5 5 6.500 3M6.500 10Q8 8 6.500 6.500Q5 8 6.500 10M3 6.500Q5 5 6.500 6.500Q5 8 3 6.500M10 6.500Q8 5 6.500 6.500Q8 8 10 6.500" fill="#e6c477"/><circle r="1" fill="#e6c477"/><circle cx="13" cy="13" r="1" fill="#e6c477"/></pattern></svg>`+S.map(s=>`<section class="sc ${s.c||s.k||''}" style="--hd:${a2(s.a)};--wall:${s.wall};--in:${s.in};--ink:${s.ink}"><div class="toran"></div><div class="win"><svg viewBox="0 0 400 700" aria-hidden="true"><path d="${A}" fill="${s.in}" stroke="#3a2208" stroke-width="17" stroke-linejoin="round"/><path d="${A}" fill="${s.in}" stroke="url(#fr)" stroke-width="14" stroke-linejoin="round"/>${s.c||s.k?"":`<path d="${A}" fill="url(#pp)"/>`}<g clip-path="url(#ar)"><g class="${s.c?'':'art'}">${art[s.a]}</g></g><path d="${A}" transform="translate(11 20) scale(.945 .956)" fill="none" stroke="url(#gd)" stroke-width="1.600"/>${s.c?"":lotus(200,108,.62)}</svg><div class="tx">${s.t||ev(...s.e,s.m)}</div></div></section>`).join('');
@@ -175,19 +175,25 @@ $('days').innerHTML=['27','28','29'].map((d,i)=>{const v=S.filter(s=>s.e&&s.e[0]
 document.body.insertAdjacentHTML('beforeend',R(13,i=>`<i class="pt" style="left:${i%2?i%7:100-i%8}%;background:${['#8f1232','#c9566c','#efc0b8'][i%3]};--x:${(i%5-2)*7}px;animation-duration:${9+i%5*2}s;animation-delay:-${i*1.7}s"></i>`));
 // ---------- pages change by themselves: one zooms out, the next zooms in ----------
 const pages=[...document.querySelectorAll('.sc'),$('end')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let cur=-1,wait=2.6,busy=false,last=0;
+const STAY=4; // seconds each page stays on screen
+let cur=-1,wait=2.6,busy=false,last=0,held=false;
 const box=e=>e.querySelector('.win')||e;
-const go=(n,extra=0)=>{if(busy||n<0||n>=pages.length||n===cur)return;
-const d=n>cur?1:-1,a=pages[cur],b=pages[n],z=calm?0:.16;busy=true;cur=n;wait=S[n]?S[n].s+extra:1e9;
+const go=n=>{if(busy||n<0||n>=pages.length||n===cur)return;
+const d=n>cur?1:-1,a=pages[cur],b=pages[n],z=calm?0:.16;busy=true;cur=n;wait=S[n]?STAY:1e9;
 if(b===$('end'))b.scrollTop=0;b.classList.add('on');
 const fx=(e,fade,zoom,o)=>{const m=e.animate(fade,o);if(e!==$('end'))box(e).animate(zoom,o);return m};
 if(a){a.style.zIndex=1;b.style.zIndex=2;fx(a,[{opacity:1},{opacity:0}],[{transform:'none'},{transform:`scale(${1+z*d})`}],{duration:650,easing:'ease-in',fill:'forwards'}).onfinish=e=>{a.classList.remove('on');[a,box(a)].forEach(x=>x.getAnimations().forEach(m=>m.cancel()))}}
 fx(b,[{opacity:0},{opacity:1}],[{transform:`scale(${1-z*d})`},{transform:'none'}],{duration:950,delay:a?600:0,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}).onfinish=()=>{busy=false}};
 const tick=now=>{const dt=Math.min(.1,(now-last)/1000);last=now;
-if(!busy&&(wait-=dt)<=0){if(cur<0){$('doors').classList.add('open')}go(cur+1)}requestAnimationFrame(tick)};
+if(!busy&&!held&&(wait-=dt)<=0){if(cur<0){$('doors').classList.add('open')}go(cur+1)}requestAnimationFrame(tick)};
 requestAnimationFrame(n=>{last=n;tick(n)});
+// press and hold keeps the page; letting go starts a fresh STAY timer
+addEventListener('pointerdown',()=>{held=true});
+const free=()=>{if(!held)return;held=false;if(cur>=0&&cur<S.length)wait=STAY};
+['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,free));
+$('stage').addEventListener('contextmenu',e=>e.preventDefault());
 // the guest can also change pages: swipe, mouse wheel or arrow keys
-const turn=d=>{if(cur<0)return;const e=$('end');if(cur===S.length&&(d>0||e.scrollTop>2))return;go(cur+d,3)};
+const turn=d=>{if(cur<0)return;const e=$('end');if(cur===S.length&&(d>0||e.scrollTop>2))return;go(cur+d)};
 let x0=0,y0=0,top0=0;
 addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;top0=$('end').scrollTop},{passive:true});
 addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-x0,y=e.changedTouches[0].clientY-y0,m=Math.abs(y)>Math.abs(x)?y:x;if(Math.abs(m)>45&&!(cur===S.length&&top0>2))turn(m<0?1:-1)},{passive:true});
