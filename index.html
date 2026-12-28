@@ -105,7 +105,7 @@ button,.btn{font:600 15px Cinzel,Georgia,serif;cursor:pointer;touch-action:manip
 </style>
 <div id="hint">Tap anywhere for music</div>
 <button id="snd" aria-label="Turn music on"></button>
-<audio id="song" loop preload="auto"><source src="music.mp3" type="audio/mpeg"><source src="WhatsApp%20Audio%202026-12-28%20at%204.05.57%20PM.mpeg" type="audio/mpeg"></audio>
+<audio id="song" preload="auto"><source src="music.mp3" type="audio/mpeg"><source src="WhatsApp%20Audio%202026-12-28%20at%204.05.57%20PM.mpeg" type="audio/mpeg"></audio>
 
 <script>{
 const $=i=>document.getElementById(i),R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
@@ -207,6 +207,10 @@ const song=$('song'),IC={on:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-
 let on=false,asked=false;
 const ui=()=>{$('snd').innerHTML=on?IC.on:IC.off;$('snd').setAttribute('aria-label',on?'Turn music off':'Turn music on');document.body.classList.toggle('asked',asked)};
 const music=async want=>{if(!want){song.pause();on=false;asked=true;return ui()}try{await song.play();on=asked=true}catch{on=false}ui()};
+const FROM=10; // the song starts from this second
+const cue=()=>{if(song.currentTime<FROM&&song.duration>FROM)song.currentTime=FROM};
+if(song.readyState>0)cue();else song.addEventListener('loadedmetadata',cue,{once:true});
+song.addEventListener('ended',()=>{song.currentTime=FROM;if(on)song.play().catch(()=>{})});
 song.volume=.8;ui();music(true);
 $('snd').onclick=e=>{e.stopPropagation();music(!on)};
 addEventListener('click',()=>{if(!asked)music(true)});
