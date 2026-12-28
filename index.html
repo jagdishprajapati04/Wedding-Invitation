@@ -105,7 +105,7 @@ button,.btn{font:600 15px Cinzel,Georgia,serif;cursor:pointer;touch-action:manip
 </style>
 <div id="hint">Tap anywhere for music</div>
 <button id="snd" aria-label="Turn music on"></button>
-<audio id="song" src="music.mp3" loop preload="auto"></audio>
+<audio id="song" loop preload="auto"><source src="music.mp3" type="audio/mpeg"><source src="WhatsApp%20Audio%202026-12-28%20at%204.05.57%20PM.mpeg" type="audio/mpeg"></audio>
 
 <script>{
 const $=i=>document.getElementById(i),R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
