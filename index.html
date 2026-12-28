@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Ruchita & Piyush, Dipti & Vishal</title>
-<meta name="claude:search" content="A double wedding invitation website that scrolls itself. Palace doors open by themselves and illustrated scenes follow one another: Lord Ganesha, the family's welcome, both couples, and each ceremony with its date and time. The page scrolls down on its own to a full programme with a live countdown and a calendar button, and guests can scroll it themselves. Styled like a printed luxury card: ivory paper, gold foil arches, wine and emerald, roses and calligraphy. Also known as a digital wedding card, e-vite or shaadi card.">
+<meta name="claude:search" content="A double wedding invitation website whose pages change by themselves. Palace doors open by themselves and illustrated scenes follow one another: Lord Ganesha, the family's welcome, both couples, and each ceremony with its date and time. Pages zoom and fade in and out one after another, up to a full programme with a live countdown and a calendar button, and guests can swipe between them. Styled like a printed luxury card: ivory paper, gold foil arches, wine and pink, roses and calligraphy. Also known as a digital wedding card, e-vite or shaadi card.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#3a0714">
 <meta property="og:title" content="The Prajapati Family invites you">
@@ -10,7 +10,7 @@
 <style>
 :root{color-scheme:only light;--gold:#e3c27a;--maroon:#3a0714;--foil:linear-gradient(105deg,#a9782c,#f6e2a6 28%,#c9983f 48%,#fff1c4 66%,#b28333)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;overflow-x:clip}body:not(.go){overflow:hidden}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 body{background:var(--maroon);color:#fff3d6;font:600 19px/1.4 "Cormorant Garamond",Georgia,serif;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,.r{font-family:"Great Vibes","Snell Roundhand",cursive;font-weight:400;line-height:1.14;margin:0;text-wrap:balance}
 p{margin:0}
@@ -36,7 +36,7 @@ button,.btn{font:600 15px Cinzel,Georgia,serif;cursor:pointer;touch-action:manip
 <div class="plate"><svg id="seal" viewBox="0 0 200 200"></svg><b class="r">R&amp;P</b><b class="r">D&amp;V</b><p>The Prajapati Family<br>invites you</p></div></div>
 
 <style>
-.sc{position:relative;height:100svh;min-height:540px;overflow:hidden;background:var(--wall)}
+.sc{position:fixed;inset:0;overflow:hidden;background:var(--wall);visibility:hidden;touch-action:none}.sc.on{visibility:visible}
 .sc::after{content:"";position:absolute;inset:0;background:radial-gradient(#0000 45%,#0007)}.sc .win{z-index:1}.sc::before{content:"";position:absolute;inset:0;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23ffd980' stroke-width='1.6'%3E%3Cpath d='M36 6l9 21 21 9-21 9-9 21-9-21L6 36l21-9zM0 0l12 12M72 0L60 12M0 72l12-12M72 72L60 60'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/svg%3E")}
 .win{position:absolute;left:50%;top:calc(50% + 12px);translate:-50% -50%;height:min(100% - 62px,97vw*1.75);aspect-ratio:400/700;container-type:size}
 .win>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -60,7 +60,7 @@ button,.btn{font:600 15px Cinzel,Georgia,serif;cursor:pointer;touch-action:manip
 .stL,.stR{transform-origin:200px 640px;animation:hitL .75s ease-in-out infinite alternate}.stR{animation-name:hitR}
 @keyframes hitL{from{transform:rotate(-13deg)}to{transform:rotate(2deg)}}
 @keyframes hitR{from{transform:rotate(13deg)}to{transform:rotate(-2deg)}}
-.sc:not(.vis) *{animation-play-state:paused}
+.sc:not(.on) *{animation-play-state:paused}
 .tw{animation:tw 1.6s ease-in-out infinite alternate}@keyframes tw{to{opacity:.25}}
 .toran{position:absolute;inset:0 0 auto;height:74px;z-index:5;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='74'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 4q60 50 120 0' stroke='%23b99a62' stroke-width='8.500' stroke-dasharray='.1 8.200'/%3E%3Cpath d='M0 4q60 50 120 0' stroke='%23fffaf0' stroke-width='7' stroke-dasharray='.1 8.200'/%3E%3Cpath d='M60 30v30M0 4v40M120 4v40' stroke='%23fffaf0' stroke-width='5' stroke-dasharray='.1 6.400'/%3E%3C/g%3E%3Cg id='a'%3E%3Ccircle cx='60' cy='29' r='7.500' fill='%236d0f26'/%3E%3Ccircle cx='60' cy='28.500' r='5' fill='%23a72b45'/%3E%3Ccircle cx='60' cy='28' r='2.400' fill='%23d9677c'/%3E%3C/g%3E%3Cpath d='M55 62h10l-2-7h-6zM-5 47H5L3 40h-6zM115 47h10l-2-7h-6z' fill='%23d9b25c'/%3E%3Cpath d='M0 0h120v3H0z' fill='%23d9b25c'/%3E%3C/svg%3E") 50% 0 repeat-x}
 .pt{position:fixed;top:-30px;z-index:4;width:13px;height:18px;border-radius:80% 0 80% 20%;pointer-events:none;animation:fall linear infinite}
@@ -70,7 +70,7 @@ button,.btn{font:600 15px Cinzel,Georgia,serif;cursor:pointer;touch-action:manip
 <main id="stage"></main>
 
 <style>
-#end{background:var(--maroon)}
+#end{position:fixed;inset:0;background:var(--maroon);overflow-y:auto;overscroll-behavior:contain;visibility:hidden}#end.on{visibility:visible}
 #end header{padding:86px 20px 34px;text-align:center;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='74'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 4q60 50 120 0' stroke='%23b99a62' stroke-width='8.500' stroke-dasharray='.1 8.200'/%3E%3Cpath d='M0 4q60 50 120 0' stroke='%23fffaf0' stroke-width='7' stroke-dasharray='.1 8.200'/%3E%3Cpath d='M60 30v30M0 4v40M120 4v40' stroke='%23fffaf0' stroke-width='5' stroke-dasharray='.1 6.400'/%3E%3C/g%3E%3Cg id='a'%3E%3Ccircle cx='60' cy='29' r='7.500' fill='%236d0f26'/%3E%3Ccircle cx='60' cy='28.500' r='5' fill='%23a72b45'/%3E%3Ccircle cx='60' cy='28' r='2.400' fill='%23d9677c'/%3E%3C/g%3E%3Cpath d='M55 62h10l-2-7h-6zM-5 47H5L3 40h-6zM115 47h10l-2-7h-6z' fill='%23d9b25c'/%3E%3Cpath d='M0 0h120v3H0z' fill='%23d9b25c'/%3E%3C/svg%3E") 50% 0 repeat-x}
 #end h1{font-size:clamp(42px,8vw,62px);background:var(--foil);-webkit-background-clip:text;background-clip:text;color:#0000;padding:4px 0}
 #end header>p{font:600 16px/1.3 Cinzel,serif;margin-bottom:8px;color:#f3e3bd}
@@ -134,7 +134,7 @@ ${lay('M-29-187L-11-196L-9-66Q-24-60-38-64Q-26-130-29-187z',v)}<path d="M-11-196
 <g transform="rotate(${q} 0 -196)"><ellipse cy="-216" rx="15" ry="19" fill="${SK}"/><path d="M-15-216Q-15-195 0-195Q15-195 15-216Q12-205 6-206Q0-209-6-206Q-12-205-15-216" fill="#21100c"/><path d="M16-224q14 14 8 44l-9-3q5-20-3-38z" fill="${d==='x'?c:v}"/>${lay('M-20-221Q-26-250 3-254Q28-250 20-221Q0-234-20-221z',v)}<path d="M-19-224Q3-254 17-246M-20-233Q-8-252 7-253M-9-228Q12-240 20-231" fill="none" stroke="${G}" stroke-width="1.700"/><path d="M4-244q-3-20 9-27q5 15-5 27z" fill="#fffaf0" stroke="${G}" stroke-width=".8"/><circle cx="5" cy="-241" r="4.500" fill="${G}"/><circle cx="5" cy="-241" r="2" fill="#0d5c4a"/></g></g>`;
 const floor=c=>`<path d="M0 648H400V700H0z" fill="${c}"/><path d="M0 648H400V700H0z" fill="url(#sh)"/><path d="M0 648H400M0 653H400" stroke="${G}" stroke-width="1.500"/>`;
 const stars=R(26,i=>`<circle class="${i%3?'':'tw'}" cx="${30+(i*97)%340}" cy="${392+(i*61)%240}" r="${1+i%3*.7}" fill="#ffe9ad"/>`);
-const R1=['#8f1232','#7a1029','#b23a4e'],D1=['#0d5c4a','#0a4a3c','#c79a4a'],P1=['#f0dfba','','#8f1232'],V1=['#ead9b4','','#0d5c4a'];
+const R1=['#8f1232','#7a1029','#b23a4e'],D1=['#d4547f','#b53a68','#efa6bb'],P1=['#f0dfba','','#8f1232'],V1=['#ead9b4','','#c9446f'];
 const halo=mand(200,500,176,.55);
 const mdk=[[-72,-26],[-34,-26],[34,-26],[72,-26],[0,-26],[-53,-58],[53,-58],[-17,-58],[17,-58],[-34,-90],[34,-90],[0,-90],[-17,-120],[17,-120],[0,-150]];
 const art={
@@ -142,7 +142,7 @@ ganesh:`<image class="zoom" href="ganesh.jpg" x="0" y="-5" width="400" height="7
 family:mand(200,540,140,.6)+floor('#5a0a20')+`<g transform="translate(200 652)"><ellipse rx="84" ry="8" fill="#000" opacity=".25"/><path d="M-40 0Q-104-52-42-100L-34-112H34L42-100Q104-52 40 0z" fill="url(#mt)"/><path d="M-76-62Q0-44 76-62M-74-46Q0-28 74-46" fill="none" stroke="#7a5218" stroke-width="1.500"/><path d="M-75-54Q0-36 75-54" fill="none" stroke="#8f1232" stroke-width="8" stroke-dasharray=".1 12" stroke-linecap="round"/><path d="M-46-114h92" stroke="url(#gd)" stroke-width="9" stroke-linecap="round"/>${[-68,-40,40,68,-16,16].map(a=>leaf(a*.3,-116,a,1.75)).join('')}<path d="M-28-122Q-32-172 0-196Q32-172 28-122z" fill="#5d3a22"/><path d="M4-192Q32-172 28-122H10Q20-160 4-192" fill="#40240f"/><path d="M-18-130Q-20-164-4-184M-6-128Q-8-160 0-186" stroke="#8a6440" fill="none"/>${mg(0,-124,12)}</g>`+diya(72,650,1)+diya(328,650,1),
 names:mand(200,560,150,.5)+floor('#2a040d')+bride(84,672,.72,...R1,5)+groom(158,672,.72,...P1,-5)+bride(246,672,.72,...D1,5)+groom(320,672,.72,...V1,-5),
 rp:halo+floor('#5a0a20')+bride(140,676,1.1,...R1,6)+groom(262,676,1.1,...P1,-6)+heap(),
-vd:halo+floor('#083d32')+groom(138,676,1.1,...V1,6)+bride(260,676,1.1,...D1,-6)+heap(),
+vd:halo+floor('#7a2347')+groom(138,676,1.1,...V1,6)+bride(260,676,1.1,...D1,-6)+heap(),
 sis:halo+floor('#5a0a20')+bride(126,676,1.08,...R1,7)+bride(274,676,1.08,...D1,-7)+heap(),
 sthap:mand(200,560,150,.8)+floor('#5a0a20')+`<g transform="translate(200 660) scale(1.1)"><ellipse cy="14" rx="110" ry="8" fill="#000" opacity=".25"/><path d="M-108-10h216q-8 18-70 20h-76q-62-2-70-20" fill="url(#mt)"/><path d="M-112-10h224" stroke="url(#gd)" stroke-width="5" stroke-linecap="round"/>${mdk.map(([x,y])=>`<g transform="translate(${x} ${y})"><path d="M-20 12q-2-20 20-36q22 16 20 36q-20 8-40 0" fill="#fbf0dc"/><path d="M-20 12q-2-20 20-36q22 16 20 36q-20 8-40 0" fill="url(#sh)" opacity=".7"/><path d="M0-24q-22 20-13 38M0-24q-7 16-5 39M0-24q22 20 13 38M0-24q7 16 5 39" fill="none" stroke="#b98b4a" stroke-width="1"/></g>`).join('')}${mg(0,-184,8)}</g>`+diya(50,660,.9)+diya(350,660,.9),
 dandiya:stars+mand(200,540,136,.75)+floor('#120a30')+[0,1].map(k=>`<g class="${k?'stR':'stL'}"><g transform="rotate(${k?-36:36} 200 540)"><rect x="191" y="404" width="18" height="256" rx="9" fill="${k?'#8f1232':'#0d5c4a'}"/><path d="M191 440h18v184h-18z" fill="url(#bt)"/>${R(9,i=>`<path d="M191 ${430+i*25}l18-9v6l-18 9z" fill="${G}"/>`)}<rect x="191" y="404" width="18" height="256" rx="9" fill="url(#sh)"/><path d="M188 404h24v14h-24zM188 646h24v14h-24z" fill="url(#mt)"/><circle cx="200" cy="400" r="9" fill="url(#mt)"/><path d="M194 662q-9 20-6 40M200 662v44M206 662q9 20 6 40M197 662q-3 22-3 42M203 662q3 22 3 42" stroke="${G}" stroke-width="2.200" fill="none"/></g></g>`).join('')+diya(52,656,.9)+diya(348,656,.9),
@@ -157,14 +157,14 @@ const S=[
 {a:'family',s:8,wall:'#4a0818',in:'#f8edd6',ink:'#4a1420',t:`<p>With the blessings of Lord Ganesha and the love and blessings of our elders,</p><h2 class="sm" style="font-size:9.7cqw;white-space:nowrap">The Prajapati Family</h2><p>cordially invites you to celebrate the wedding of our beloved daughters</p>`},
 {a:'names',s:7.5,wall:'#1f0309',in:'#4a0818',ink:'#f3e3bd',k:'foil',t:`<p>The wedding celebration of</p><h2>Ruchita &amp;&nbsp;Piyush</h2><h2>Dipti &amp;&nbsp;Vishal</h2><p class="when r">29 · 01 · 2027</p>`},
 {a:'rp',s:7,wall:'#5a0a20',in:'#f8edd6',ink:'#4a1420',t:`<h2 class="big">Ruchita &amp;&nbsp;Piyush</h2><p>Two souls embarking on a beautiful journey together. Bound by love, guided by destiny.</p>`},
-{a:'vd',s:7,wall:'#073b31',in:'#f8edd6',ink:'#183a31',t:`<h2 class="big">Vishal &amp;&nbsp;Dipti</h2><p>A beautiful connection rooted in love and respect, ready to start a beautiful forever.</p>`},
+{a:'vd',s:7,wall:'#8c2c54',in:'#fbece6',ink:'#4a1428',t:`<h2 class="big">Vishal &amp;&nbsp;Dipti</h2><p>A beautiful connection rooted in love and respect, ready to start a beautiful forever.</p>`},
 {a:'sis',s:6.5,wall:'#4a0818',in:'#f8edd6',ink:'#4a1420',t:`<p>Celebrating</p><h2>Two Sisters</h2><h2 class="sm">Two Love Stories</h2><h2 class="sm">One Grand Celebration</h2>`},
 {a:'sthap',s:6.5,m:'Beginning the celebrations with the blessings of Lord Ganesha.',wall:'#6b2a0c',in:'#f9ecd2',ink:'#4a1420',e:['27','Wednesday','Ganesh Sthapna','8:00 AM']},
 {a:'dandiya',s:6.5,l:1,m:'An evening filled with music, dance, laughter, and celebration.',wall:'#0c0622',in:'#1c1145',ink:'#f0dfb4',k:'foil',e:['27','Wednesday','Dandiya Raas','7:00 PM']},
 {a:'mamera',s:6.5,m:'A beautiful family tradition filled with love, blessings, and togetherness.',wall:'#5a0a2c',in:'#f8e6dc',ink:'#4a1420',e:['28','Thursday','Mamera','9:00 AM']},
 {a:'haldi',s:6.5,l:1,m:'Celebrating love, laughter, and the golden glow before the big day.',wall:'#8a5a10',in:'#fbedc0',ink:'#4a2608',e:['28','Thursday','Haldi Ceremony','4:00 PM']},
 {a:'wed',s:8,l:1,m:'The day when two beautiful love stories become one grand celebration.',wall:'#3a0714',in:'#f8edd6',ink:'#4a1420',e:['29','Friday','The Wedding Ceremony','9:00 AM – 4:00 PM']}];
-const a2=a=>a==='vd'?'#0d5c4a':a==='haldi'?'#8a5208':'#7a1029';
+const a2=a=>a==='vd'?'#b0275c':a==='haldi'?'#8a5208':'#7a1029';
 const A='M14 694V200Q14 160 50 150Q56 110 100 100Q112 64 160 62Q184 44 200 14Q216 44 240 62Q288 64 300 100Q344 110 350 150Q386 160 386 200V694z';
 $('stage').innerHTML=`<svg width="0" height="0" style="position:absolute"><clipPath id="ar"><path d="${A}"/></clipPath><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#140a30" stop-opacity="0"/><stop offset=".5" stop-color="#140a30" stop-opacity=".88"/><stop offset="1" stop-color="#140a30"/></linearGradient><linearGradient id="gd" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="46" y2="34" spreadMethod="reflect"><stop stop-color="#a87527"/><stop offset=".45" stop-color="#e2bd68"/><stop offset=".8" stop-color="#fbeab5"/><stop offset="1" stop-color="#d3a44a"/></linearGradient><linearGradient id="fr" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="170" y2="150" spreadMethod="reflect"><stop stop-color="#9a6a22"/><stop offset=".4" stop-color="#dcb55e"/><stop offset=".7" stop-color="#fff1c4"/><stop offset="1" stop-color="#b98532"/></linearGradient><linearGradient id="mt"><stop stop-color="#7a5218"/><stop offset=".28" stop-color="#e9c877"/><stop offset=".4" stop-color="#fff3cc"/><stop offset=".58" stop-color="#cf9f48"/><stop offset="1" stop-color="#6d4512"/></linearGradient><linearGradient id="sh"><stop stop-opacity=".36"/><stop offset=".3" stop-color="#fff" stop-opacity=".12"/><stop offset=".48" stop-color="#fff" stop-opacity=".16"/><stop offset=".72" stop-opacity=".1"/><stop offset="1" stop-opacity=".42"/></linearGradient><radialGradient id="gl"><stop stop-color="#ffdf8a" stop-opacity=".75"/><stop offset="1" stop-color="#ffc65a" stop-opacity="0"/></radialGradient><radialGradient id="pp" cx=".5" cy=".42" r=".7"><stop stop-color="#fff" stop-opacity=".5"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a3208" stop-opacity=".22"/></radialGradient><pattern id="bt" width="13" height="13" patternUnits="userSpaceOnUse"><path d="M6.500 3Q8 5 6.500 6.500Q5 5 6.500 3M6.500 10Q8 8 6.500 6.500Q5 8 6.500 10M3 6.500Q5 5 6.500 6.500Q5 8 3 6.500M10 6.500Q8 5 6.500 6.500Q8 8 10 6.500" fill="#e6c477"/><circle r="1" fill="#e6c477"/><circle cx="13" cy="13" r="1" fill="#e6c477"/></pattern></svg>`+S.map(s=>`<section class="sc ${s.c||s.k||''}" style="--hd:${a2(s.a)};--wall:${s.wall};--in:${s.in};--ink:${s.ink}"><div class="toran"></div><div class="win"><svg viewBox="0 0 400 700" aria-hidden="true"><path d="${A}" fill="${s.in}" stroke="#3a2208" stroke-width="17" stroke-linejoin="round"/><path d="${A}" fill="${s.in}" stroke="url(#fr)" stroke-width="14" stroke-linejoin="round"/>${s.c||s.k?"":`<path d="${A}" fill="url(#pp)"/>`}<g clip-path="url(#ar)"><g class="${s.c?'':'art'}">${art[s.a]}</g></g><path d="${A}" transform="translate(11 20) scale(.945 .956)" fill="none" stroke="url(#gd)" stroke-width="1.600"/>${s.c?"":lotus(200,108,.62)}</svg><div class="tx">${s.t||ev(...s.e,s.m)}</div></div></section>`).join('');
 document.querySelectorAll('.tx').forEach(t=>[...t.children].forEach((e,i)=>e.style.setProperty('--i',i)));
@@ -173,25 +173,26 @@ document.querySelectorAll('.door').forEach(e=>e.innerHTML=DR);
 $('seal').innerHTML=`<g fill="none" stroke="#b98b3a"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="78"/><g transform="translate(100 100)">${ring(36,'M0-78Q6-87 0-95Q-6-87 0-78')}</g></g>`;
 $('days').innerHTML=['27','28','29'].map((d,i)=>{const v=S.filter(s=>s.e&&s.e[0]===d);return`<section><h2>${d}<span>${v[0].e[1]}<br>January 2027</span></h2>${v.map(s=>`<h3>${s.e[2]}</h3><p class="t">${s.e[3]}</p><p>${s.m}</p>`).join('')}</section>`}).join('');
 document.body.insertAdjacentHTML('beforeend',R(13,i=>`<i class="pt" style="left:${i%2?i%7:100-i%8}%;background:${['#8f1232','#c9566c','#efc0b8'][i%3]};--x:${(i%5-2)*7}px;animation-duration:${9+i%5*2}s;animation-delay:-${i*1.7}s"></i>`));
-// ---------- the page glides down by itself; the guest can scroll at any time ----------
-const sc=[...document.querySelectorAll('.sc')],stops=[...sc,$('end')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const see=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('vis',e.isIntersecting);if(e.intersectionRatio>=.4)e.target.classList.add('on')}),{threshold:[0,.4]});
-let open=false,auto=!calm,wait=0,quiet=0,glide=null,last=0;
-const here=()=>{let b=0;stops.forEach((e,i)=>{if(e.offsetTop<=scrollY+innerHeight*.5)b=i});return b};
-const start=()=>{open=true;$('doors').classList.add('open');document.body.classList.add('go');sc.forEach(e=>see.observe(e));wait=S[0].s};
-const guest=()=>{glide=null;quiet=5};
-['wheel','touchmove'].forEach(n=>addEventListener(n,guest,{passive:true}));
-addEventListener('keydown',e=>{if(/^(Arrow|Page|Home|End| )/.test(e.key))guest()});
-let mine=0;addEventListener('scroll',()=>{if(open&&!glide&&Math.abs(scrollY-mine)>3){quiet=5;mine=scrollY}},{passive:true});
-const ease=x=>x<.5?4*x*x*x:1-(2-2*x)**3/2;
+// ---------- pages change by themselves: one zooms out, the next zooms in ----------
+const pages=[...document.querySelectorAll('.sc'),$('end')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur=-1,wait=2.6,busy=false,last=0;
+const box=e=>e.querySelector('.win')||e;
+const go=(n,extra=0)=>{if(busy||n<0||n>=pages.length||n===cur)return;
+const d=n>cur?1:-1,a=pages[cur],b=pages[n],z=calm?0:.16;busy=true;cur=n;wait=S[n]?S[n].s+extra:1e9;
+if(b===$('end'))b.scrollTop=0;b.classList.add('on');
+const fx=(e,fade,zoom,o)=>{const m=e.animate(fade,o);if(e!==$('end'))box(e).animate(zoom,o);return m};
+if(a){a.style.zIndex=1;b.style.zIndex=2;fx(a,[{opacity:1},{opacity:0}],[{transform:'none'},{transform:`scale(${1+z*d})`}],{duration:650,easing:'ease-in',fill:'forwards'}).onfinish=e=>{a.classList.remove('on');[a,box(a)].forEach(x=>x.getAnimations().forEach(m=>m.cancel()))}}
+fx(b,[{opacity:0},{opacity:1}],[{transform:`scale(${1-z*d})`},{transform:'none'}],{duration:950,delay:a?600:0,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}).onfinish=()=>{busy=false}};
 const tick=now=>{const dt=Math.min(.1,(now-last)/1000);last=now;
-if(!open){intro-=dt;if(intro<=0)start()}
-else if(glide){glide.t+=dt/1.7;const k=Math.min(1,glide.t);mine=glide.a+(glide.el.offsetTop-glide.a)*ease(k);scrollTo(0,mine);if(k===1){mine=scrollY;wait=glide.i<S.length?S[glide.i].s:0;glide=null}}
-else if(auto){if(quiet>0){quiet-=dt;if(quiet<=0){const h=here();if(h>=S.length)auto=false;else wait=Math.min(3,S[h].s)}}
-else if((wait-=dt)<=0){const i=here()+1;if(i>S.length)auto=false;else glide={i,el:stops[i],a:scrollY,t:0}}}
-if(auto||!open)requestAnimationFrame(tick)};
-let intro=2.6;if('scrollRestoration'in history)history.scrollRestoration='manual';scrollTo(0,0);
+if(!busy&&(wait-=dt)<=0){if(cur<0){$('doors').classList.add('open')}go(cur+1)}requestAnimationFrame(tick)};
 requestAnimationFrame(n=>{last=n;tick(n)});
+// the guest can also change pages: swipe, mouse wheel or arrow keys
+const turn=d=>{if(cur<0)return;const e=$('end');if(cur===S.length&&(d>0||e.scrollTop>2))return;go(cur+d,3)};
+let x0=0,y0=0,top0=0;
+addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;top0=$('end').scrollTop},{passive:true});
+addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-x0,y=e.changedTouches[0].clientY-y0,m=Math.abs(y)>Math.abs(x)?y:x;if(Math.abs(m)>45&&!(cur===S.length&&top0>2))turn(m<0?1:-1)},{passive:true});
+let lw=0;addEventListener('wheel',e=>{const n=performance.now(),run=n-lw<140;lw=n;if(!run&&Math.abs(e.deltaY)>3)turn(e.deltaY>0?1:-1)},{passive:true});
+addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,PageDown:1,ArrowLeft:-1,ArrowUp:-1,PageUp:-1}[e.key];if(d)turn(d)});
 // ---------- countdown to 29 January 2027, 9:00 AM India time ----------
 const big=Date.parse('2027-01-29T09:00:00+05:30');
 const cd=()=>{const s=Math.max(0,Math.floor((big-Date.now())/1000));$('cd').innerHTML=[[Math.floor(s/86400),'Days'],[Math.floor(s/3600)%24,'Hours'],[Math.floor(s/60)%60,'Mins'],[s%60,'Secs']].map(([n,l])=>`<div><b>${String(n).padStart(2,'0')}</b>${l}</div>`).join('')};cd();setInterval(cd,1000);
