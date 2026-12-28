@@ -36,7 +36,8 @@ button,.btn{font:600 15px Cinzel,Georgia,serif;cursor:pointer;touch-action:manip
 <div class="plate"><svg id="seal" viewBox="0 0 200 200"></svg><b class="r">R&amp;P</b><b class="r">D&amp;V</b><p>The Prajapati Family<br>invites you</p></div></div>
 
 <style>
-.sc{position:fixed;inset:0;overflow:hidden;background:var(--wall);visibility:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.sc.on{visibility:visible}
+.sc{position:fixed;inset:0;overflow:hidden;background:var(--wall);visibility:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.sc.on,.sc.near{visibility:visible}.sc.near{z-index:0;will-change:transform}.sc.on{z-index:1;will-change:transform}
+.fast .tx>*{transition:none!important}.fast .art,.fast .zoom{animation:none!important}.move .sc :is(.flame,.tw,.stL,.stR,.zoom){animation-play-state:paused!important}.near .tx>*{opacity:1;translate:0 0}
 .sc::after{content:"";position:absolute;inset:0;background:radial-gradient(#0000 45%,#0007)}.sc .win{z-index:1}.sc::before{content:"";position:absolute;inset:0;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='%23ffd980' stroke-width='1.6'%3E%3Cpath d='M36 6l9 21 21 9-21 9-9 21-9-21L6 36l21-9zM0 0l12 12M72 0L60 12M0 72l12-12M72 72L60 60'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/svg%3E")}
 .win{position:absolute;left:50%;top:calc(50% + 12px);translate:-50% -50%;height:min(100% - 62px,97vw*1.75);aspect-ratio:400/700;container-type:size}
 .win>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -60,7 +61,7 @@ button,.btn{font:600 15px Cinzel,Georgia,serif;cursor:pointer;touch-action:manip
 .stL,.stR{transform-origin:200px 640px;animation:hitL .75s ease-in-out infinite alternate}.stR{animation-name:hitR}
 @keyframes hitL{from{transform:rotate(-13deg)}to{transform:rotate(2deg)}}
 @keyframes hitR{from{transform:rotate(13deg)}to{transform:rotate(-2deg)}}
-.sc:not(.on) *{animation-play-state:paused}
+.sc:not(.on) :is(.flame,.tw,.stL,.stR,.zoom){animation:none}
 .tw{animation:tw 1.6s ease-in-out infinite alternate}@keyframes tw{to{opacity:.25}}
 .toran{position:absolute;inset:0 0 auto;height:74px;z-index:5;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='74'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 4q60 50 120 0' stroke='%23b99a62' stroke-width='8.500' stroke-dasharray='.1 8.200'/%3E%3Cpath d='M0 4q60 50 120 0' stroke='%23fffaf0' stroke-width='7' stroke-dasharray='.1 8.200'/%3E%3Cpath d='M60 30v30M0 4v40M120 4v40' stroke='%23fffaf0' stroke-width='5' stroke-dasharray='.1 6.400'/%3E%3C/g%3E%3Cg id='a'%3E%3Ccircle cx='60' cy='29' r='7.500' fill='%236d0f26'/%3E%3Ccircle cx='60' cy='28.500' r='5' fill='%23a72b45'/%3E%3Ccircle cx='60' cy='28' r='2.400' fill='%23d9677c'/%3E%3C/g%3E%3Cpath d='M55 62h10l-2-7h-6zM-5 47H5L3 40h-6zM115 47h10l-2-7h-6z' fill='%23d9b25c'/%3E%3Cpath d='M0 0h120v3H0z' fill='%23d9b25c'/%3E%3C/svg%3E") 50% 0 repeat-x}
 .pt{position:fixed;top:-30px;z-index:4;width:13px;height:18px;border-radius:80% 0 80% 20%;pointer-events:none;animation:fall linear infinite}
@@ -70,7 +71,7 @@ button,.btn{font:600 15px Cinzel,Georgia,serif;cursor:pointer;touch-action:manip
 <main id="stage"></main>
 
 <style>
-#end{position:fixed;inset:0;background:var(--maroon);overflow-y:auto;overscroll-behavior:contain;visibility:hidden}#end.on{visibility:visible}
+#end{position:fixed;inset:0;background:var(--maroon);overflow-y:auto;overscroll-behavior:contain;visibility:hidden}#end.on{visibility:visible;z-index:1}
 #end header{padding:86px 20px 34px;text-align:center;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='74'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 4q60 50 120 0' stroke='%23b99a62' stroke-width='8.500' stroke-dasharray='.1 8.200'/%3E%3Cpath d='M0 4q60 50 120 0' stroke='%23fffaf0' stroke-width='7' stroke-dasharray='.1 8.200'/%3E%3Cpath d='M60 30v30M0 4v40M120 4v40' stroke='%23fffaf0' stroke-width='5' stroke-dasharray='.1 6.400'/%3E%3C/g%3E%3Cg id='a'%3E%3Ccircle cx='60' cy='29' r='7.500' fill='%236d0f26'/%3E%3Ccircle cx='60' cy='28.500' r='5' fill='%23a72b45'/%3E%3Ccircle cx='60' cy='28' r='2.400' fill='%23d9677c'/%3E%3C/g%3E%3Cpath d='M55 62h10l-2-7h-6zM-5 47H5L3 40h-6zM115 47h10l-2-7h-6z' fill='%23d9b25c'/%3E%3Cpath d='M0 0h120v3H0z' fill='%23d9b25c'/%3E%3C/svg%3E") 50% 0 repeat-x}
 #end h1{font-size:clamp(42px,8vw,62px);background:var(--foil);-webkit-background-clip:text;background-clip:text;color:#0000;padding:4px 0}
 #end header>p{font:600 16px/1.3 Cinzel,serif;margin-bottom:8px;color:#f3e3bd}
@@ -105,7 +106,7 @@ button,.btn{font:600 15px Cinzel,Georgia,serif;cursor:pointer;touch-action:manip
 </style>
 <div id="hint">Tap anywhere for music</div>
 <button id="snd" aria-label="Turn music on"></button>
-<audio id="song" preload="auto"><source src="music.mp3" type="audio/mpeg"></audio>
+<audio id="song" loop preload="auto"><source src="wedding-song.mp3" type="audio/mpeg"><source src="wedding-song%20(1).mp3" type="audio/mpeg"></audio>
 
 <script>{
 const $=i=>document.getElementById(i),R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
@@ -179,12 +180,20 @@ const STAY=4; // seconds each page stays on screen
 let cur=-1,wait=2.6,busy=false,last=0,held=false;
 const box=e=>e.querySelector('.win')||e;
 let next=0; // a tap made while a page is still changing is kept, and the change speeds up
+const near=()=>pages.forEach((p,i)=>p.classList.toggle('near',i!==cur&&Math.abs(i-cur)===1));
+const done=()=>{busy=false;document.body.classList.remove('move');near();if(next){const k=next;next=0;turn(k)}};
+const leave=a=>{a.classList.remove('on','fast');[a,box(a)].forEach(x=>x.getAnimations().forEach(m=>m.cancel()))};
 const go=(n,quick=false)=>{if(busy||n<0||n>=pages.length||n===cur)return;
 const d=n>cur?1:-1,a=pages[cur],b=pages[n],z=calm?0:.16;busy=true;cur=n;wait=S[n]?STAY:1e9;
-if(b===$('end'))b.scrollTop=0;b.classList.add('on');
+if(b===$('end'))b.scrollTop=0;pages.forEach(p=>{if(p!==b||!quick)p.classList.remove('near');p.style.zIndex=''});if(!quick)b.offsetWidth;b.classList.toggle('fast',quick);b.classList.add('on');if(a)a.style.zIndex=1;b.style.zIndex=2;
+if(quick&&a){ // tap or swipe: both pages slide together, like a story
+document.body.classList.add('move');const o={duration:calm?1:420,easing:'cubic-bezier(.25,.8,.3,1)',fill:'both'};
+a.animate([{transform:'translate3d(0,0,0)'},{transform:`translate3d(${-100*d}%,0,0)`}],o);
+const m=b.animate([{transform:`translate3d(${100*d}%,0,0)`},{transform:'translate3d(0,0,0)'}],o);
+m.onfinish=()=>{leave(a);m.cancel();done()};return}
 const fx=(e,fade,zoom,o)=>{const m=e.animate(fade,o);if(e!==$('end'))box(e).animate(zoom,o);return m};
-if(a){a.style.zIndex=1;b.style.zIndex=2;fx(a,[{opacity:1},{opacity:0}],[{transform:'none'},{transform:`scale(${1+z*d})`}],{duration:quick?200:650,easing:'ease-in',fill:'forwards'}).onfinish=e=>{a.classList.remove('on');[a,box(a)].forEach(x=>x.getAnimations().forEach(m=>m.cancel()))}}
-fx(b,[{opacity:0},{opacity:1}],[{transform:`scale(${1-z*d})`},{transform:'none'}],{duration:quick?380:950,delay:a?(quick?170:600):0,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}).onfinish=()=>{busy=false;if(next){const k=next;next=0;turn(k)}}};
+if(a)fx(a,[{opacity:1},{opacity:0}],[{transform:'none'},{transform:`scale(${1+z})`}],{duration:650,easing:'ease-in',fill:'forwards'}).onfinish=()=>leave(a);
+fx(b,[{opacity:0},{opacity:1}],[{transform:`scale(${1-z})`},{transform:'none'}],{duration:950,delay:a?600:0,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}).onfinish=done};
 const tick=now=>{const dt=Math.min(.1,(now-last)/1000);last=now;
 if(!busy&&!held&&(wait-=dt)<=0){if(cur<0){$('doors').classList.add('open')}go(cur+1)}requestAnimationFrame(tick)};
 requestAnimationFrame(n=>{last=n;tick(n)});
@@ -194,7 +203,7 @@ const free=()=>{if(!held)return;held=false;if(cur>=0&&cur<S.length)wait=STAY};
 ['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,free));
 $('stage').addEventListener('contextmenu',e=>e.preventDefault());
 // the guest can also change pages: tap, swipe, mouse wheel or arrow keys
-const turn=d=>{if(cur<0)return;const e=$('end');if(cur===S.length&&(d>0||e.scrollTop>2))return;if(busy){next=d;pages.forEach(p=>[p,box(p)].forEach(x=>x.getAnimations().forEach(m=>m.updatePlaybackRate(4))));return}go(cur+d,true)};
+const turn=d=>{if(cur<0)return;const e=$('end');if(cur===S.length&&(d>0||e.scrollTop>2))return;if(busy){next=d;pages.forEach(p=>[p,box(p)].forEach(x=>x.getAnimations().forEach(m=>m.updatePlaybackRate(3))));return}go(cur+d,true)};
 let x0=0,y0=0,top0=0;
 addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;top0=$('end').scrollTop},{passive:true});
 addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-x0,y=e.changedTouches[0].clientY-y0,m=Math.abs(y)>Math.abs(x)?y:x;if(Math.abs(m)>45&&!(cur===S.length&&top0>2))turn(m<0?1:-1)},{passive:true});
@@ -208,16 +217,12 @@ const song=$('song'),IC={on:'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-5v16l-5-
 let on=false,asked=false;
 const ui=()=>{$('snd').innerHTML=on?IC.on:IC.off;$('snd').setAttribute('aria-label',on?'Turn music off':'Turn music on');document.body.classList.toggle('asked',asked)};
 const music=async want=>{if(!want){song.pause();on=false;asked=true;return ui()}try{await song.play();on=asked=true}catch{on=false}ui()};
-const FROM=10; // the song starts from this second
-const cue=()=>{if(song.currentTime<FROM&&song.duration>FROM)song.currentTime=FROM};
-if(song.readyState>0)cue();else song.addEventListener('loadedmetadata',cue,{once:true});
-song.addEventListener('ended',()=>{song.currentTime=FROM;if(on)song.play().catch(()=>{})});
 const tip=t=>{const h=$('hint');setTimeout(()=>{h.textContent=t;h.classList.add('show');setTimeout(()=>h.classList.remove('show'),3500)},600)};
 song.volume=.8;ui();music(true);
 $('snd').onclick=e=>{e.stopPropagation();music(!on)};
 // like a story: tap the right side for the next page, the left side for the one before
 let px=0,py=0,pt=0;addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;pt=performance.now()});
-addEventListener('click',e=>{const first=!asked;if(first){music(true);tip('Tap or swipe for next')}
+addEventListener('click',e=>{const first=!asked;if(first){music(true);asked=true;ui();tip('Tap or swipe for next')}
 if(first||cur<0||cur===S.length||performance.now()-pt>350||Math.hypot(e.clientX-px,e.clientY-py)>15)return;
 turn(e.clientX<innerWidth*.3?-1:1)});
 let was=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){was=on;song.pause()}else if(was)song.play().catch(()=>{on=false;ui()})});
