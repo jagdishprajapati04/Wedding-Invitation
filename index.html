@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Ruchita & Piyush, Dipti & Vishal</title>
-<meta name="claude:search" content="A double wedding invitation website whose pages change by themselves. Palace doors open by themselves and illustrated scenes follow one another: Lord Ganesha, the family's welcome, both couples, and each ceremony with its date and time. Pages zoom and fade in and out one after another, up to a full programme with a live countdown and a calendar button, and guests can swipe between them. Styled like a printed luxury card: ivory paper, gold foil arches, wine and pink, roses and calligraphy. Also known as a digital wedding card, e-vite or shaadi card.">
+<meta name="claude:search" content="A double wedding invitation website whose pages change by themselves. Palace doors open by themselves and illustrated scenes follow one another: Lord Ganesha, the family's welcome, both couples, and each ceremony with its date and time. Pages zoom and fade in and out one after another, up to a full programme with a live countdown and a calendar button, and guests can tap or swipe between them like a story. Styled like a printed luxury card: ivory paper, gold foil arches, wine and pink, roses and calligraphy. Also known as a digital wedding card, e-vite or shaadi card.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#3a0714">
 <meta property="og:title" content="The Prajapati Family invites you">
@@ -101,11 +101,11 @@ button,.btn{font:600 15px Cinzel,Georgia,serif;cursor:pointer;touch-action:manip
 #snd{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:10;width:46px;height:46px;border:1px solid #d9b25c;border-radius:50%;background:#3a0714;color:var(--gold);display:grid;place-items:center;padding:0}
 #snd svg{width:20px;height:20px;fill:currentColor}
 #hint{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:21;background:#fffaf0;color:#5a0a20;font:600 13px Cinzel,serif;padding:9px 18px;border-radius:2px;outline:1px solid #d9b25c;outline-offset:3px;white-space:nowrap;pointer-events:none;transition:opacity .5s}
-.asked #hint{opacity:0}
+.asked #hint{opacity:0}.asked #hint.show{opacity:1}
 </style>
 <div id="hint">Tap anywhere for music</div>
 <button id="snd" aria-label="Turn music on"></button>
-<audio id="song" preload="auto"><source src="music.mp3" type="audio/mpeg"><source src="WhatsApp%20Audio%202026-12-28%20at%204.05.57%20PM.mpeg" type="audio/mpeg"></audio>
+<audio id="song" preload="auto"><source src="music.mp3" type="audio/mpeg"></audio>
 
 <script>{
 const $=i=>document.getElementById(i),R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
@@ -178,12 +178,13 @@ const pages=[...document.querySelectorAll('.sc'),$('end')],calm=matchMedia('(pre
 const STAY=4; // seconds each page stays on screen
 let cur=-1,wait=2.6,busy=false,last=0,held=false;
 const box=e=>e.querySelector('.win')||e;
-const go=n=>{if(busy||n<0||n>=pages.length||n===cur)return;
+let next=0; // a tap made while a page is still changing is kept, and the change speeds up
+const go=(n,quick=false)=>{if(busy||n<0||n>=pages.length||n===cur)return;
 const d=n>cur?1:-1,a=pages[cur],b=pages[n],z=calm?0:.16;busy=true;cur=n;wait=S[n]?STAY:1e9;
 if(b===$('end'))b.scrollTop=0;b.classList.add('on');
 const fx=(e,fade,zoom,o)=>{const m=e.animate(fade,o);if(e!==$('end'))box(e).animate(zoom,o);return m};
-if(a){a.style.zIndex=1;b.style.zIndex=2;fx(a,[{opacity:1},{opacity:0}],[{transform:'none'},{transform:`scale(${1+z*d})`}],{duration:650,easing:'ease-in',fill:'forwards'}).onfinish=e=>{a.classList.remove('on');[a,box(a)].forEach(x=>x.getAnimations().forEach(m=>m.cancel()))}}
-fx(b,[{opacity:0},{opacity:1}],[{transform:`scale(${1-z*d})`},{transform:'none'}],{duration:950,delay:a?600:0,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}).onfinish=()=>{busy=false}};
+if(a){a.style.zIndex=1;b.style.zIndex=2;fx(a,[{opacity:1},{opacity:0}],[{transform:'none'},{transform:`scale(${1+z*d})`}],{duration:quick?200:650,easing:'ease-in',fill:'forwards'}).onfinish=e=>{a.classList.remove('on');[a,box(a)].forEach(x=>x.getAnimations().forEach(m=>m.cancel()))}}
+fx(b,[{opacity:0},{opacity:1}],[{transform:`scale(${1-z*d})`},{transform:'none'}],{duration:quick?380:950,delay:a?(quick?170:600):0,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}).onfinish=()=>{busy=false;if(next){const k=next;next=0;turn(k)}}};
 const tick=now=>{const dt=Math.min(.1,(now-last)/1000);last=now;
 if(!busy&&!held&&(wait-=dt)<=0){if(cur<0){$('doors').classList.add('open')}go(cur+1)}requestAnimationFrame(tick)};
 requestAnimationFrame(n=>{last=n;tick(n)});
@@ -192,8 +193,8 @@ addEventListener('pointerdown',()=>{held=true});
 const free=()=>{if(!held)return;held=false;if(cur>=0&&cur<S.length)wait=STAY};
 ['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,free));
 $('stage').addEventListener('contextmenu',e=>e.preventDefault());
-// the guest can also change pages: swipe, mouse wheel or arrow keys
-const turn=d=>{if(cur<0)return;const e=$('end');if(cur===S.length&&(d>0||e.scrollTop>2))return;go(cur+d)};
+// the guest can also change pages: tap, swipe, mouse wheel or arrow keys
+const turn=d=>{if(cur<0)return;const e=$('end');if(cur===S.length&&(d>0||e.scrollTop>2))return;if(busy){next=d;pages.forEach(p=>[p,box(p)].forEach(x=>x.getAnimations().forEach(m=>m.updatePlaybackRate(4))));return}go(cur+d,true)};
 let x0=0,y0=0,top0=0;
 addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;top0=$('end').scrollTop},{passive:true});
 addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-x0,y=e.changedTouches[0].clientY-y0,m=Math.abs(y)>Math.abs(x)?y:x;if(Math.abs(m)>45&&!(cur===S.length&&top0>2))turn(m<0?1:-1)},{passive:true});
@@ -211,8 +212,13 @@ const FROM=10; // the song starts from this second
 const cue=()=>{if(song.currentTime<FROM&&song.duration>FROM)song.currentTime=FROM};
 if(song.readyState>0)cue();else song.addEventListener('loadedmetadata',cue,{once:true});
 song.addEventListener('ended',()=>{song.currentTime=FROM;if(on)song.play().catch(()=>{})});
+const tip=t=>{const h=$('hint');setTimeout(()=>{h.textContent=t;h.classList.add('show');setTimeout(()=>h.classList.remove('show'),3500)},600)};
 song.volume=.8;ui();music(true);
 $('snd').onclick=e=>{e.stopPropagation();music(!on)};
-addEventListener('click',()=>{if(!asked)music(true)});
+// like a story: tap the right side for the next page, the left side for the one before
+let px=0,py=0,pt=0;addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;pt=performance.now()});
+addEventListener('click',e=>{const first=!asked;if(first){music(true);tip('Tap or swipe for next')}
+if(first||cur<0||cur===S.length||performance.now()-pt>350||Math.hypot(e.clientX-px,e.clientY-py)>15)return;
+turn(e.clientX<innerWidth*.3?-1:1)});
 let was=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){was=on;song.pause()}else if(was)song.play().catch(()=>{on=false;ui()})});
 }</script></body></html>
